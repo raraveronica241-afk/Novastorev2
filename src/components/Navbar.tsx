@@ -1,19 +1,22 @@
 import React, { useState } from 'react';
 import { Gamepad2, Search, User, LogOut, Sun, Moon, Languages, Settings, Bell } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useAuth, useTheme } from '../App';
+import { useAuth, useTheme, useSearch } from '../App';
 import { useTranslation } from 'react-i18next';
 import { ProfileModal } from './ProfileModal';
 import { NotificationCenter } from './NotificationCenter';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
 import { db } from '../firebase';
+import { cn } from '../lib/utils';
 
 export const Navbar: React.FC = () => {
   const { user, openAuth, logout, loading } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { searchQuery, setSearchQuery } = useSearch();
   const { t, i18n } = useTranslation();
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
   React.useEffect(() => {
@@ -43,26 +46,45 @@ export const Navbar: React.FC = () => {
 
   return (
     <nav className="sticky top-0 z-50 glass border-b border-white/5 py-4 px-6">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <Link to="/" className="flex items-center gap-2 group shrink-0">
           <div className="bg-linear-to-br from-brand-primary to-brand-secondary p-2 rounded-xl shadow-lg shadow-brand-primary/20 group-hover:scale-110 transition-transform">
             <Gamepad2 className="text-white w-6 h-6" />
           </div>
-          <span className="text-2xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
+          <span className="text-2xl font-display font-bold tracking-tight text-slate-900 dark:text-white hidden sm:inline">
             Nova<span className="text-brand-primary">Store</span>
           </span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          <Link to="/" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">{t('nav.home')}</Link>
-          <Link to="/cek-pesanan" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">{t('nav.check_order')}</Link>
-          {user && (
-            <Link to="/order-history" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">{t('nav.order_history')}</Link>
-          )}
-          <Link to="/promo" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">{t('nav.promo')}</Link>
+        <div className="flex-grow max-w-md mx-4 hidden lg:block">
+          <div className="relative group">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-primary transition-colors" />
+            <input 
+              type="text" 
+              placeholder="Cari game favorit kamu..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl py-2.5 pl-11 pr-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all"
+            />
+          </div>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
+          <button 
+            onClick={() => setIsSearchOpen(!isSearchOpen)}
+            className="lg:hidden p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-white/5"
+          >
+            <Search className="w-5 h-5" />
+          </button>
+
+          <div className="hidden md:flex items-center gap-6 mr-2">
+            <Link to="/" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">{t('nav.home')}</Link>
+            <Link to="/cek-pesanan" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">{t('nav.check_order')}</Link>
+            {user && (
+              <Link to="/order-history" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">{t('nav.order_history')}</Link>
+            )}
+          </div>
+
           <button 
             onClick={toggleLanguage}
             className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-white/5 flex items-center gap-1"
@@ -94,10 +116,6 @@ export const Navbar: React.FC = () => {
               )}
             </button>
           )}
-
-          <button className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-            <Search className="w-5 h-5" />
-          </button>
           
           {!loading && (
             user ? (
@@ -132,6 +150,23 @@ export const Navbar: React.FC = () => {
               </button>
             )
           )}
+        </div>
+      </div>
+      
+      {/* Mobile Search Bar */}
+      <div className={cn(
+        "lg:hidden overflow-hidden transition-all duration-300 ease-in-out",
+        isSearchOpen ? "max-h-20 mt-4 opacity-100" : "max-h-0 opacity-0"
+      )}>
+        <div className="relative group">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-primary transition-colors" />
+          <input 
+            type="text" 
+            placeholder="Cari game favorit kamu..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl py-3 pl-11 pr-4 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-all"
+          />
         </div>
       </div>
 

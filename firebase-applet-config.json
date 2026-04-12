@@ -1,10 +1,10 @@
 {
-  "projectId": "novastorev2",
-  "appId": "1:677986456821:web:26329221b2115ffaf021bc",
-  "apiKey": "AIzaSyD_1ol54TcnsMGJ0uR0FZuk8rAF_pGWQg4",
-  "authDomain": "novastorev2.firebaseapp.com",
-  "firestoreDatabaseId": "(default)",
-  "storageBucket": "novastorev2.firebasestorage.app",
-  "messagingSenderId": "677986456821",
+  "projectId": "gen-lang-client-0342450668",
+  "appId": "1:987627523081:web:e1067a1f3730dbe4ca7cd8",
+  "apiKey": "AIzaSyBZFXI1OFf6URl8cidjhvG1Fq1BzYMiqiU",
+  "authDomain": "gen-lang-client-0342450668.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-8a97da0f-dcda-4b2f-84ba-11ebe278a35e",
+  "storageBucket": "gen-lang-client-0342450668.firebasestorage.app",
+  "messagingSenderId": "987627523081",
   "measurementId": ""
 }

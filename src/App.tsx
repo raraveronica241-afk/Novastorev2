@@ -132,8 +132,37 @@ const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   );
 };
 
+// Search Context
+interface SearchContextType {
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+}
+
+const SearchContext = createContext<SearchContextType | undefined>(undefined);
+
+export const useSearch = () => {
+  const context = useContext(SearchContext);
+  if (!context) throw new Error('useSearch must be used within SearchProvider');
+  return context;
+};
+
+const SearchProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [searchQuery, setSearchQuery] = useState('');
+  return (
+    <SearchContext.Provider value={{ searchQuery, setSearchQuery }}>
+      {children}
+    </SearchContext.Provider>
+  );
+};
+
 const Home: React.FC = () => {
   const { t } = useTranslation();
+  const { searchQuery } = useSearch();
+
+  const filteredGames = games.filter(game => 
+    game.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    game.developer.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <div className="space-y-12 pb-24">
@@ -159,19 +188,37 @@ const Home: React.FC = () => {
       <section className="max-w-7xl mx-auto px-6 space-y-8">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
-            <h2 className="text-3xl font-display font-bold text-slate-900 dark:text-white">{t('game.popular')}</h2>
-            <p className="text-slate-500 dark:text-slate-400">Pilih game favorit kamu untuk top up instan</p>
+            <h2 className="text-3xl font-display font-bold text-slate-900 dark:text-white">
+              {searchQuery ? `Hasil Pencarian: "${searchQuery}"` : t('game.popular')}
+            </h2>
+            <p className="text-slate-500 dark:text-slate-400">
+              {searchQuery 
+                ? `Ditemukan ${filteredGames.length} game` 
+                : 'Pilih game favorit kamu untuk top up instan'}
+            </p>
           </div>
-          <Link to="/" className="flex items-center gap-2 text-brand-primary hover:text-brand-secondary transition-colors font-bold">
-            {t('game.all')} <ChevronRight className="w-4 h-4" />
-          </Link>
+          {!searchQuery && (
+            <Link to="/" className="flex items-center gap-2 text-brand-primary hover:text-brand-secondary transition-colors font-bold">
+              {t('game.all')} <ChevronRight className="w-4 h-4" />
+            </Link>
+          )}
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {games.map((game) => (
-            <GameCard key={game.id} game={game} />
-          ))}
-        </div>
+        {filteredGames.length > 0 ? (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {filteredGames.map((game) => (
+              <GameCard key={game.id} game={game} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-20 glass rounded-3xl border border-slate-200 dark:border-white/10">
+            <div className="bg-slate-100 dark:bg-white/5 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Search className="w-10 h-10 text-slate-400" />
+            </div>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white">Game Tidak Ditemukan</h3>
+            <p className="text-slate-500 dark:text-slate-400">Coba gunakan kata kunci lain</p>
+          </div>
+        )}
       </section>
 
       <section className="max-w-7xl mx-auto px-6">
@@ -689,43 +736,45 @@ const App: React.FC = () => {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <Router>
-          <div className="min-h-screen flex flex-col relative bg-white dark:bg-brand-dark transition-colors duration-300">
-            <Navbar />
-            <main className="flex-grow">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/game/:id" element={<GameDetailPage />} />
-                <Route path="/order-history" element={<OrderHistory />} />
-              </Routes>
-            </main>
-            <Footer />
+        <SearchProvider>
+          <Router>
+            <div className="min-h-screen flex flex-col relative bg-white dark:bg-brand-dark transition-colors duration-300">
+              <Navbar />
+              <main className="flex-grow">
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/game/:id" element={<GameDetailPage />} />
+                  <Route path="/order-history" element={<OrderHistory />} />
+                </Routes>
+              </main>
+              <Footer />
 
-          {/* Floating Live Chat Button */}
-          <div className="fixed bottom-8 right-8 z-50 flex flex-col items-end gap-4">
-            <AnimatePresence>
-              <motion.div
-                initial={{ opacity: 0, y: 20, scale: 0.8 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                className="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 max-w-[200px] hidden sm:block"
+            {/* Floating Live Chat Button */}
+            <div className="fixed bottom-8 right-8 z-50 flex flex-col items-end gap-4">
+              <AnimatePresence>
+                <motion.div
+                  initial={{ opacity: 0, y: 20, scale: 0.8 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  className="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 max-w-[200px] hidden sm:block"
+                >
+                  <p className="text-xs font-bold text-slate-900 dark:text-white">Butuh Bantuan?</p>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400">Hubungi tim support kami 24/7 untuk bantuan instan.</p>
+                </motion.div>
+              </AnimatePresence>
+              
+              <a 
+                href="https://wa.me/6282393221272" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="bg-linear-to-br from-brand-primary to-brand-secondary text-white p-4 rounded-full shadow-2xl shadow-brand-primary/40 hover:scale-110 active:scale-95 transition-all group relative"
               >
-                <p className="text-xs font-bold text-slate-900 dark:text-white">Butuh Bantuan?</p>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400">Hubungi tim support kami 24/7 untuk bantuan instan.</p>
-              </motion.div>
-            </AnimatePresence>
-            
-            <a 
-              href="https://wa.me/6282393221272" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="bg-linear-to-br from-brand-primary to-brand-secondary text-white p-4 rounded-full shadow-2xl shadow-brand-primary/40 hover:scale-110 active:scale-95 transition-all group relative"
-            >
-              <div className="absolute inset-0 bg-white/20 rounded-full animate-ping group-hover:hidden" />
-              <Headphones className="w-6 h-6 relative z-10" />
-            </a>
-          </div>
-          </div>
-        </Router>
+                <div className="absolute inset-0 bg-white/20 rounded-full animate-ping group-hover:hidden" />
+                <Headphones className="w-6 h-6 relative z-10" />
+              </a>
+            </div>
+            </div>
+          </Router>
+        </SearchProvider>
       </AuthProvider>
     </ThemeProvider>
   );
