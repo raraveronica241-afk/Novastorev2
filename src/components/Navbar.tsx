@@ -47,13 +47,19 @@ export const Navbar: React.FC = () => {
   return (
     <nav className="sticky top-0 z-50 glass border-b border-white/5 py-4 px-6">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2 group shrink-0">
-          <div className="bg-linear-to-br from-brand-primary to-brand-secondary p-2 rounded-xl shadow-lg shadow-brand-primary/20 group-hover:scale-110 transition-transform">
-            <Gamepad2 className="text-white w-6 h-6" />
+        <Link to="/" className="flex items-center gap-3 group shrink-0">
+          <div className="relative">
+            <div className="absolute inset-0 bg-brand-primary/20 blur-lg rounded-full group-hover:bg-brand-primary/40 transition-colors" />
+            <div className="relative bg-linear-to-br from-brand-primary to-brand-secondary p-2.5 rounded-2xl shadow-xl shadow-brand-primary/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+              <Gamepad2 className="text-white w-7 h-7" />
+            </div>
           </div>
-          <span className="text-2xl font-display font-bold tracking-tight text-slate-900 dark:text-white hidden sm:inline">
-            Nova<span className="text-brand-primary">Store</span>
-          </span>
+          <div className="flex flex-col -space-y-1">
+            <span className="text-2xl font-display font-black tracking-tighter text-slate-900 dark:text-white hidden sm:block">
+              NOVA<span className="text-brand-primary">STORE</span>
+            </span>
+            <span className="text-[10px] font-bold text-brand-primary tracking-[0.2em] hidden sm:block">OFFICIAL</span>
+          </div>
         </Link>
 
         <div className="flex-grow max-w-md mx-4 hidden lg:block">

@@ -250,7 +250,7 @@ const Home: React.FC = () => {
             </div>
             <div className="relative aspect-square md:aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10">
               <img 
-                src="https://picsum.photos/seed/gaming-setup/800/600" 
+                src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800" 
                 alt="Gaming Setup" 
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
@@ -665,13 +665,16 @@ const Footer: React.FC = () => {
     <footer className="glass border-t border-slate-200 dark:border-white/5 py-16 px-6 mt-24">
       <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
         <div className="col-span-2 space-y-6">
-          <div className="flex items-center gap-2">
-            <div className="bg-linear-to-br from-brand-primary to-brand-secondary p-2 rounded-xl">
+          <div className="flex items-center gap-3">
+            <div className="bg-linear-to-br from-brand-primary to-brand-secondary p-2.5 rounded-2xl shadow-lg shadow-brand-primary/20">
               <Gamepad2 className="text-white w-6 h-6" />
             </div>
-            <span className="text-2xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
-              Nova<span className="text-brand-primary">Store</span>
-            </span>
+            <div className="flex flex-col -space-y-1">
+              <span className="text-2xl font-display font-black tracking-tighter text-slate-900 dark:text-white">
+                NOVA<span className="text-brand-primary">STORE</span>
+              </span>
+              <span className="text-[10px] font-bold text-brand-primary tracking-[0.2em]">OFFICIAL</span>
+            </div>
           </div>
           <p className="text-slate-600 dark:text-slate-400 max-w-md">
             {t('footer.about')}

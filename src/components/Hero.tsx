@@ -7,8 +7,16 @@ export const Hero: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="relative overflow-hidden py-16 px-6">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-linear-to-b from-brand-primary/10 to-transparent pointer-events-none" />
+    <div className="relative overflow-hidden py-24 px-6">
+      <div className="absolute inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1920" 
+          alt="Hero Background" 
+          className="w-full h-full object-cover opacity-10 dark:opacity-20 blur-sm"
+          referrerPolicy="no-referrer"
+        />
+        <div className="absolute inset-0 bg-linear-to-b from-white dark:from-brand-dark via-transparent to-white dark:to-brand-dark" />
+      </div>
       
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center space-y-6">

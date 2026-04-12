@@ -25,7 +25,7 @@ export const games: Game[] = [
     id: 'mobile-legends',
     name: 'Mobile Legends',
     developer: 'Moonton',
-    image: 'https://image2url.com/r2/default/images/1775623030380-f8bb27c3-841b-4834-aff3-84e132461862.jpg',
+    image: 'https://image2url.com/r2/bucket1/images/1775995924275-e8997752-6cd8-4ece-b5cb-ee015869e5e8.jpg',
     fields: [
       { id: 'userId', label: 'User ID', placeholder: 'Masukkan User ID', type: 'number' },
       { id: 'zoneId', label: 'Zone ID', placeholder: 'Masukkan Zone ID', type: 'number' },
@@ -50,7 +50,7 @@ export const games: Game[] = [
     id: 'free-fire',
     name: 'Free Fire',
     developer: 'Garena',
-    image: 'https://image2url.com/r2/default/images/1775623108263-b76f2e30-c83c-47d7-8e20-226b556d208e.jpg',
+    image: 'https://image2url.com/r2/bucket1/images/1775995743850-2632aad8-b166-4050-8cb4-0898b6eb71ae.jpg',
     fields: [
       { id: 'userId', label: 'Player ID', placeholder: 'Masukkan Player ID', type: 'number' },
     ],
@@ -77,7 +77,7 @@ export const games: Game[] = [
     id: 'pubg-mobile',
     name: 'PUBG Mobile',
     developer: 'Tencent Games',
-    image: 'https://image2url.com/r2/default/images/1775622684868-d869a6d4-4298-4666-acc9-12b46eff0f62.jfif',
+    image: 'https://image2url.com/r2/bucket1/images/1775996414909-4a5a0e6a-94f7-4cc9-8c81-340c621b4c2a.jpg',
     fields: [
       { id: 'userId', label: 'Character ID', placeholder: 'Masukkan Character ID', type: 'number' },
     ],
@@ -94,7 +94,7 @@ export const games: Game[] = [
     id: 'roblox',
     name: 'Roblox',
     developer: 'Roblox Corporation',
-    image: 'https://image2url.com/r2/default/images/1775623147167-a02b5b42-bb96-4407-b3c2-fd33b47b138f.jpg',
+    image: 'https://image2url.com/r2/bucket3/images/1775995833060-80524e4d-76cc-47ca-8741-29b5a6bb87a8.jpg',
     fields: [
       { id: 'username', label: 'Username', placeholder: 'Masukkan Username', type: 'text' },
     ],

@@ -58,11 +58,21 @@ export const OrderHistory: React.FC = () => {
       await updateDoc(doc(db, 'orders', order.orderId), { status: newStatus });
 
       // 2. Create Notification
+      const getStatusMessage = (status: string) => {
+        switch(status) {
+          case 'completed': return 'telah berhasil diproses';
+          case 'cancelled': return 'telah dibatalkan';
+          case 'failed': return 'gagal diproses';
+          case 'pending': return 'sedang dalam antrean';
+          default: return `berubah status menjadi ${status}`;
+        }
+      };
+
       const notifData = {
         id: `notif-${Math.random().toString(36).substring(2, 9)}`,
         userId: order.userId,
-        title: newStatus === 'completed' ? t('notifications.order_completed') : t('notifications.order_cancelled'),
-        message: `Pesanan ${order.orderId} untuk ${order.gameName} telah ${newStatus === 'completed' ? 'berhasil diproses' : 'dibatalkan'}.`,
+        title: `Update Pesanan ${order.orderId}`,
+        message: `Pesanan Anda untuk ${order.gameName} ${getStatusMessage(newStatus)}.`,
         type: 'order_status',
         orderId: order.orderId,
         read: false,
@@ -261,36 +271,22 @@ export const OrderHistory: React.FC = () => {
                     {isAdmin && isAdminView && (
                       <td className="px-6 py-5">
                         <div className="flex items-center gap-2">
-                          <button 
-                            onClick={() => simulateStatusChange(order, 'completed')}
-                            disabled={updatingId === order.orderId || order.status === 'completed'}
-                            className={cn(
-                              "p-2 rounded-lg transition-all disabled:opacity-50",
-                              order.status === 'completed' 
-                                ? "bg-green-500 text-white" 
-                                : "bg-green-500/10 text-green-600 hover:bg-green-500 hover:text-white"
-                            )}
-                            title="Tandai Selesai"
+                          <select 
+                            value={order.status}
+                            onChange={(e) => simulateStatusChange(order, e.target.value)}
+                            disabled={updatingId === order.orderId}
+                            className="bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-2 py-1 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-brand-primary disabled:opacity-50"
                           >
-                            {updatingId === order.orderId ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
-                          </button>
-                          <button 
-                            onClick={() => simulateStatusChange(order, 'cancelled')}
-                            disabled={updatingId === order.orderId || order.status === 'cancelled'}
-                            className={cn(
-                              "p-2 rounded-lg transition-all disabled:opacity-50",
-                              order.status === 'cancelled' 
-                                ? "bg-red-500 text-white" 
-                                : "bg-red-500/10 text-red-600 hover:bg-red-500 hover:text-white"
-                            )}
-                            title="Batalkan Pesanan"
-                          >
-                            {updatingId === order.orderId ? <Loader2 className="w-4 h-4 animate-spin" /> : <XCircle className="w-4 h-4" />}
-                          </button>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="failed">Failed</option>
+                            <option value="cancelled">Cancelled</option>
+                          </select>
+                          
                           <button 
                             onClick={() => deleteOrder(order.orderId)}
                             disabled={deletingId === order.orderId}
-                            className="p-2 bg-slate-100 dark:bg-white/5 text-slate-500 hover:bg-red-600 hover:text-white rounded-lg transition-all disabled:opacity-50"
+                            className="p-2 text-slate-400 hover:text-red-500 transition-colors disabled:opacity-50"
                             title="Hapus Pesanan"
                           >
                             {deletingId === order.orderId ? <Loader2 className="w-4 h-4 animate-spin" /> : <XCircle className="w-4 h-4" />}
